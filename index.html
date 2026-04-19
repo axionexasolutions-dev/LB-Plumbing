@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>L&B Plumbing | Expert Plumbing Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@10.16.4/dist/framer-motion.umd.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green:       #154C38;
+    --green-dark:  #0d3226;
+    --green-deep:  #091f18;
+    --green-mid:   #1e6b4f;
+    --green-light: #27865f;
+    --gold:        #c9a84c;
+    --gold2:       #e4c06a;
+    --white:       #ffffff;
+    --gray:        #7a9088;
+    --card-bg:     #0f3829;
+    --border:      rgba(255,255,255,0.07);
+    --border-gold: rgba(201,168,76,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--green-deep);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 56px;
+    background: rgba(9,31,24,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: 3px;
+    color: var(--white); text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.5); text-decoration: none;
+    font-size: 13px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--gold); color: var(--green-deep);
+    padding: 11px 28px; border-radius: 6px;
+    font-weight: 800; font-size: 13px; text-decoration: none;
+    letter-spacing: 0.8px; text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--gold2); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 130px 56px 90px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 55% 70% at 78% 40%, rgba(21,76,56,0.6) 0%, transparent 65%),
+      radial-gradient(ellipse 70% 50% at 10% 80%, rgba(201,168,76,0.05) 0%, transparent 60%),
+      linear-gradient(160deg, #091f18 0%, #0d3226 50%, #091f18 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.025;
+    background-image: linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+  .hero-orb {
+    position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+    width: 620px; height: 620px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(21,76,56,0.45) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-ring {
+    position: absolute; right: 6%; top: 50%; transform: translateY(-50%);
+    width: 480px; height: 480px; border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.12); pointer-events: none;
+  }
+  .hero-ring2 {
+    position: absolute; right: 9%; top: 50%; transform: translateY(-50%);
+    width: 360px; height: 360px; border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.07); pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 700px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: rgba(201,168,76,0.1); border: 1px solid var(--border-gold);
+    border-radius: 100px; padding: 7px 18px;
+    font-size: 12px; font-weight: 700; letter-spacing: 1px; color: var(--gold2);
+    text-transform: uppercase; margin-bottom: 26px;
+  }
+  .hero-badge::before {
+    content:''; width:7px; height:7px; border-radius:50%;
+    background: var(--gold); animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,0.7)}
+    50%{box-shadow:0 0 0 7px rgba(201,168,76,0)}
+  }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 7.5vw, 100px);
+    line-height: 0.92; letter-spacing: 2px; margin-bottom: 28px;
+  }
+  h1 .accent { color: var(--gold); }
+  h1 .outline { -webkit-text-stroke: 2px rgba(255,255,255,0.22); color: transparent; }
+  .hero-sub {
+    font-size: 17px; color: rgba(255,255,255,0.6);
+    line-height: 1.75; max-width: 500px; margin-bottom: 44px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 64px; }
+  .btn-primary {
+    background: var(--gold); color: var(--green-deep);
+    padding: 16px 38px; border-radius: 7px;
+    font-weight: 800; font-size: 14px; text-decoration: none;
+    letter-spacing: 1px; text-transform: uppercase;
+    transition: all 0.25s; border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 10px 32px rgba(201,168,76,0.3); }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    padding: 16px 38px; border-radius: 7px;
+    font-weight: 700; font-size: 14px; text-decoration: none;
+    border: 1.5px solid rgba(255,255,255,0.2); letter-spacing: 0.5px;
+    transition: all 0.2s; cursor: pointer;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.55); background: rgba(255,255,255,0.05); }
+  .hero-stats { display: flex; gap: 44px; flex-wrap: wrap; align-items: center; }
+  .stat-divider { width: 1px; height: 44px; background: var(--border); }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 46px; color: var(--gold); line-height: 1; }
+  .stat-label { font-size: 11px; color: var(--gray); font-weight: 600; letter-spacing: 0.5px; margin-top: 3px; text-transform: uppercase; }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--green);
+    padding: 0 56px;
+    display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 9px;
+    font-size: 13px; color: rgba(255,255,255,0.8); font-weight: 600;
+    padding: 18px 28px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .trust-item:last-child { border-right: none; }
+  .trust-icon { color: var(--gold); font-size: 14px; }
+
+  /* SECTIONS */
+  section { padding: 110px 56px; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; letter-spacing: 3.5px; color: var(--gold);
+    text-transform: uppercase; font-weight: 700; margin-bottom: 14px;
+  }
+  .section-label::before { content:''; width:24px; height:2px; background: var(--gold); }
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 5vw, 64px);
+    letter-spacing: 1.5px; line-height: 1.0; margin-bottom: 18px;
+  }
+  .section-sub { font-size: 16px; color: var(--gray); max-width: 480px; line-height: 1.75; }
+
+  /* ABOUT */
+  .about { background: var(--green-dark); }
+  .about-inner {
+    max-width: 1120px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: center;
+  }
+  .about-img-wrap { position: relative; }
+  .about-img-frame {
+    border-radius: 18px; overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.2); position: relative;
+  }
+  .about-img-frame img { width: 100%; display: block; filter: saturate(0.7) brightness(0.85); }
+  .about-img-frame::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(9,31,24,0.55) 0%, transparent 50%);
+  }
+  .about-corner {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--gold); border-radius: 14px; padding: 20px 24px;
+    text-align: center; box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  }
+  .about-corner-num { font-family: 'Bebas Neue', sans-serif; font-size: 44px; color: var(--green-deep); line-height: 1; }
+  .about-corner-text { font-size: 11px; color: rgba(9,31,24,0.7); font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+  .about-features { display: flex; flex-direction: column; gap: 12px; margin-top: 36px; }
+  .about-feat {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 15px; color: rgba(255,255,255,0.75); font-weight: 500;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .about-feat:hover { border-color: rgba(201,168,76,0.3); background: rgba(201,168,76,0.04); }
+  .feat-check {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(201,168,76,0.12); border: 1px solid var(--border-gold);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 11px; flex-shrink: 0; font-weight: 700;
+  }
+
+  /* SERVICES */
+  .services { background: var(--green-deep); }
+  .services-top {
+    max-width: 1120px; margin: 0 auto 56px;
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; flex-wrap: wrap;
+  }
+  .services-grid {
+    max-width: 1120px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;
+  }
+  .service-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px; padding: 30px 26px;
+    transition: all 0.3s; position: relative; overflow: hidden; cursor: default;
+  }
+  .service-card::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.04) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .service-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+  .service-card:hover::after { opacity: 1; }
+  .service-num { font-family: 'Bebas Neue', sans-serif; font-size: 13px; color: var(--gold); letter-spacing: 2px; margin-bottom: 14px; opacity: 0.7; }
+  .service-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+  .service-desc { font-size: 13px; color: var(--gray); line-height: 1.65; }
+  .service-arrow {
+    position: absolute; bottom: 24px; right: 24px;
+    color: var(--gold); font-size: 18px; opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+  .service-card:hover .service-arrow { opacity: 1; transform: translate(3px,-3px); }
+
+  /* REVIEWS */
+  .reviews { background: var(--green-dark); overflow: hidden; }
+  .reviews-head {
+    max-width: 1120px; margin: 0 auto 56px;
+    display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 32px;
+  }
+  .overall-score { font-family: 'Bebas Neue', sans-serif; font-size: 80px; color: var(--gold); line-height: 1; margin-bottom: 4px; }
+  .stars-row { display: flex; gap: 5px; margin-bottom: 6px; }
+  .star { color: #f4c430; font-size: 22px; }
+  .review-count { font-size: 13px; color: var(--gray); font-weight: 500; }
+  .reviews-track-wrap {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+  .reviews-track {
+    display: flex; gap: 18px; width: max-content;
+    animation: scrollR 34s linear infinite; padding: 8px 0 16px;
+  }
+  .reviews-track:hover { animation-play-state: paused; }
+  @keyframes scrollR { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+  .review-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 26px; width: 330px; flex-shrink: 0;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .review-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-3px); }
+  .review-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .reviewer-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px; flex-shrink: 0;
+    border: 1.5px solid rgba(201,168,76,0.2);
+  }
+  .reviewer-name { font-weight: 700; font-size: 15px; }
+  .reviewer-date { font-size: 12px; color: var(--gray); margin-top: 2px; }
+  .review-stars-sm { color: #f4c430; font-size: 13px; letter-spacing: 1px; }
+  .review-text { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.7; font-style: italic; }
+  .review-text::before { content:'\201C'; color:var(--gold); font-size:20px; font-style:normal; line-height:0; vertical-align:-5px; margin-right:2px; }
+  .review-text::after  { content:'\201D'; color:var(--gold); font-size:20px; font-style:normal; line-height:0; vertical-align:-5px; margin-left:2px; }
+  .fb-tag { display:inline-flex; align-items:center; gap:6px; font-size:11px; color:var(--gray); margin-top:16px; font-weight:600; }
+  .fb-dot { width:7px; height:7px; border-radius:50%; background:#1877f2; }
+
+  /* CTA BAND */
+  .cta-band {
+    background: var(--green); padding: 90px 56px;
+    position: relative; overflow: hidden; text-align: center;
+  }
+  .cta-band::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse 60% 80% at 15% 50%, rgba(201,168,76,0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 70% at 85% 50%, rgba(9,31,24,0.4) 0%, transparent 60%);
+  }
+  .cta-inner { position: relative; z-index: 1; }
+  .cta-band h2 { font-size: clamp(44px,6vw,72px); margin-bottom: 14px; }
+  .cta-band p { font-size:17px; color:rgba(255,255,255,0.7); max-width:480px; margin:0 auto 40px; line-height:1.7; }
+  .cta-phone {
+    font-family:'Bebas Neue',sans-serif; font-size:58px; letter-spacing:3px;
+    color:var(--gold); text-decoration:none; display:block; margin-bottom:28px; transition:opacity 0.2s;
+  }
+  .cta-phone:hover { opacity:0.8; }
+  .cta-actions { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+
+  /* FORM */
+  .form-section { background: var(--green-deep); }
+  .form-wrapper {
+    max-width: 1120px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: start;
+  }
+  .form-left .section-sub { margin-bottom: 40px; }
+  .form-contact-item {
+    display:flex; align-items:center; gap:14px;
+    padding:16px 0; border-bottom:1px solid var(--border);
+  }
+  .form-contact-icon {
+    width:40px; height:40px; border-radius:10px;
+    background:rgba(201,168,76,0.1); border:1px solid var(--border-gold);
+    display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0;
+  }
+  .form-contact-label { font-size:11px; color:var(--gray); font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:2px; }
+  .form-contact-val { font-weight:600; color:var(--white); font-size:15px; }
+  .form-card { background:var(--card-bg); border:1px solid var(--border); border-radius:20px; padding:44px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+  .form-group { display:flex; flex-direction:column; gap:8px; margin-bottom:16px; }
+  .form-group:last-child { margin-bottom:0; }
+  label { font-size:12px; font-weight:700; color:rgba(255,255,255,0.5); letter-spacing:1px; text-transform:uppercase; }
+  input, select, textarea {
+    background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
+    border-radius:9px; padding:13px 16px; color:#fff;
+    font-family:'Manrope',sans-serif; font-size:15px; outline:none;
+    transition:border-color 0.2s, background 0.2s; width:100%;
+  }
+  input::placeholder, textarea::placeholder { color:rgba(255,255,255,0.2); }
+  input:focus, select:focus, textarea:focus { border-color:var(--gold); background:rgba(201,168,76,0.05); }
+  select option { background:var(--green-dark); }
+  textarea { resize:vertical; min-height:110px; }
+  .form-submit {
+    width:100%; padding:17px; background:var(--gold); color:var(--green-deep);
+    border:none; border-radius:9px; font-family:'Manrope',sans-serif;
+    font-size:15px; font-weight:800; cursor:pointer;
+    text-transform:uppercase; letter-spacing:1.5px; transition:all 0.25s; margin-top:8px;
+  }
+  .form-submit:hover { background:var(--gold2); transform:translateY(-2px); box-shadow:0 10px 30px rgba(201,168,76,0.3); }
+
+  /* FOOTER */
+  footer {
+    background:#060f0a; padding:44px 56px;
+    border-top:1px solid var(--border);
+    display:flex; flex-wrap:wrap; gap:24px; justify-content:space-between; align-items:center;
+  }
+  .footer-logo { font-family:'Bebas Neue',sans-serif; font-size:24px; letter-spacing:2px; }
+  .footer-logo span { color:var(--gold); }
+  .footer-tagline { font-size:12px; color:var(--gray); margin-top:4px; }
+  .footer-links { display:flex; gap:28px; flex-wrap:wrap; }
+  .footer-links a { color:var(--gray); text-decoration:none; font-size:13px; font-weight:500; transition:color 0.2s; }
+  .footer-links a:hover { color:var(--white); }
+  .footer-right { text-align:right; color:var(--gray); font-size:13px; line-height:1.9; }
+  .footer-right a { color:var(--gold); text-decoration:none; font-weight:700; }
+
+  /* SCROLL ANIMATIONS */
+  .fade-up { opacity:0; transform:translateY(40px); transition:opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1); }
+  .fade-up.visible { opacity:1; transform:translateY(0); }
+  .d1{transition-delay:0.10s} .d2{transition-delay:0.20s} .d3{transition-delay:0.32s} .d4{transition-delay:0.44s}
+
+  @media(max-width:900px){
+    nav{padding:16px 20px}
+    .nav-links{display:none}
+    section{padding:72px 20px}
+    .hero{padding:110px 20px 68px}
+    .trust-bar{padding:0 20px}
+    .trust-item{padding:14px 16px; font-size:12px}
+    .about-inner{grid-template-columns:1fr; gap:52px}
+    .about-corner{bottom:-16px; right:-8px}
+    .form-wrapper{grid-template-columns:1fr; gap:48px}
+    .form-card{padding:28px 20px}
+    .form-row{grid-template-columns:1fr}
+    footer{padding:32px 20px; flex-direction:column; align-items:flex-start}
+    .footer-right{text-align:left}
+    .hero-ring,.hero-ring2{display:none}
+    .cta-band{padding:70px 20px}
+    .services-top{flex-direction:column}
+    .services-top .section-sub{text-align:left; max-width:100%}
+  }
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a class="nav-logo" href="#"><span>L&amp;</span>B PLUMBING</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="tel:3253702774">☎ Call Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring2"></div>
+  <div class="hero-content">
+    <div class="hero-badge" id="hb">Serving Big Country, Texas — Since 2006</div>
+    <h1 id="hh">YOUR <span class="accent">TRUSTED</span><br/>PLUMBING<br/><span class="outline">EXPERTS</span></h1>
+    <p class="hero-sub" id="hs">Family-owned &amp; operated with 18+ years of experience. Fast response, honest upfront pricing, no service call fees — and a perfect 5-star record to prove it.</p>
+    <div class="hero-actions" id="ha">
+      <a class="btn-primary" href="#contact">Get Free Estimate</a>
+      <a class="btn-secondary" href="tel:3253702774">(325) 370-2774</a>
+    </div>
+    <div class="hero-stats" id="hst">
+      <div class="stat">
+        <div class="stat-num" id="sn1">18+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">5★</div>
+        <div class="stat-label">Facebook Rating</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-num">$0</div>
+        <div class="stat-label">Service Call Fee</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span class="trust-icon">✓</span> Licensed Master Plumber</div>
+  <div class="trust-item"><span class="trust-icon">✓</span> Free Estimates</div>
+  <div class="trust-item"><span class="trust-icon">✓</span> Same-Day Service</div>
+  <div class="trust-item"><span class="trust-icon">✓</span> No Service Call Fees</div>
+  <div class="trust-item"><span class="trust-icon">✓</span> Upfront Pricing</div>
+  <div class="trust-item"><span class="trust-icon">✓</span> Weekend Appointments</div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-img-wrap fade-up">
+      <div class="about-img-frame">
+        <img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=650&q=80" alt="Brandon from L&B Plumbing"/>
+      </div>
+      <div class="about-corner">
+        <div class="about-corner-num">18+</div>
+        <div class="about-corner-text">Years of<br/>Experience</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label fade-up">Who We Are</div>
+      <h2 class="fade-up d1">BUILT ON TRUST,<br/><span style="color:var(--gold)">RUN BY FAMILY</span></h2>
+      <p class="section-sub fade-up d2">L&amp;B Plumbing is a family-owned company proudly serving Abilene, Clyde, Baird, and surrounding Big Country communities. Brandon treats every home like it's his own.</p>
+      <div class="about-features fade-up d3">
+        <div class="about-feat"><div class="feat-check">✓</div>Licensed Master Plumber — Brandon comes to you personally</div>
+        <div class="about-feat"><div class="feat-check">✓</div>Same-day emergency response across Big Country, TX</div>
+        <div class="about-feat"><div class="feat-check">✓</div>Know the cost before work begins — always</div>
+        <div class="about-feat"><div class="feat-check">✓</div>No service call fees — ever</div>
+        <div class="about-feat"><div class="feat-check">✓</div>Weekend &amp; after-hours appointments available</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-top">
+    <div>
+      <div class="section-label fade-up">What We Do</div>
+      <h2 class="fade-up d1">SERVICES WE <span style="color:var(--gold)">PROVIDE</span></h2>
+    </div>
+    <p class="section-sub fade-up d2" style="text-align:right;">From emergency leaks to full system installs — handled with skill and speed.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up"><div class="service-num">01</div><div class="service-title">Water Leak Detection &amp; Repair</div><div class="service-desc">Locate hidden leaks fast and repair them before they cause water damage or spike your utility bills.</div><div class="service-arrow">↗</div></div>
+    <div class="service-card fade-up d1"><div class="service-num">02</div><div class="service-title">Slab Leak Diagnosis &amp; Repair</div><div class="service-desc">Accurate diagnosis with reliable repair solutions that protect your foundation and home structure.</div><div class="service-arrow">↗</div></div>
+    <div class="service-card fade-up d2"><div class="service-num">03</div><div class="service-title">Water Heater Installation</div><div class="service-desc">Tank or tankless — energy-efficient installs that deliver dependable hot water all year long.</div><div class="service-arrow">↗</div></div>
+    <div class="service-card fade-up d3"><div class="service-num">04</div><div class="service-title">Drain Cleaning &amp; Stoppages</div><div class="service-desc">From slow drains to stubborn clogs, we clear blockages safely and restore proper flow.</div><div class="service-arrow">↗</div></div>
+    <div class="service-card fade-up"><div class="service-num">05</div><div class="service-title">Sewer Line Repair</div><div class="service-desc">Diagnose and repair damaged sewer lines to restore drainage and prevent costly property damage.</div><div class="service-arrow">↗</div></div>
+    <div class="service-card fade-up d1"><div class="service-num">06</div><div class="service-title">Water Filtration Systems</div><div class="service-desc">Professional installs that improve water quality and protect your plumbing fixtures long-term.</div><div class="service-arrow">↗</div></div>
+    <div class="service-card fade-up d2"><div class="service-num">07</div><div class="service-title">Appliance Hookups</div><div class="service-desc">Safe, leak-free plumbing connections for dishwashers, refrigerators, washing machines, and more.</div><div class="service-arrow">↗</div></div>
+    <div class="service-card fade-up d3"><div class="service-num">08</div><div class="service-title">General Residential Repairs</div><div class="service-desc">Dripping faucets, running toilets, and everything in between — keeping your plumbing right.</div><div class="service-arrow">↗</div></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-head">
+    <div>
+      <div class="section-label fade-up">Customer Reviews</div>
+      <h2 class="fade-up d1">WHAT PEOPLE <span style="color:var(--gold)">ARE SAYING</span></h2>
+      <p class="section-sub fade-up d2">Real reviews from real customers across Big Country, Texas.</p>
+    </div>
+    <div class="fade-up d2" style="text-align:right;">
+      <div class="overall-score">5.0</div>
+      <div class="stars-row" style="justify-content:flex-end"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="review-count">Verified Facebook Recommendations</div>
+    </div>
+  </div>
+  <div class="reviews-track-wrap">
+    <div class="reviews-track">
+      <div class="review-card">
+        <div class="review-top"><div class="reviewer"><div class="reviewer-avatar" style="background:rgba(21,76,56,0.7);color:var(--gold);">CH</div><div><div class="reviewer-name">Candi Hammett</div><div class="reviewer-date">1 day ago</div></div></div><div class="review-stars-sm">★★★★★</div></div>
+        <div class="review-text">Had to replace my water heater this weekend. Gave L&amp;B Plumbing a call and they were able to get over that same day. Quick, professional, friendly, and fair pricing. I definitely recommend them.</div>
+        <div class="fb-tag"><div class="fb-dot"></div>Recommends on Facebook</div>
+      </div>
+      <div class="review-card">
+        <div class="review-top"><div class="reviewer"><div class="reviewer-avatar" style="background:rgba(13,50,38,0.9);color:var(--gold2);">SS</div><div><div class="reviewer-name">Serena Siedl</div><div class="reviewer-date">April 11</div></div></div><div class="review-stars-sm">★★★★★</div></div>
+        <div class="review-text">Highly recommend!! Within 3 hours they had gotten my issue fixed for a very reasonable price. There aren't enough words to describe how grateful I am to them! Would choose them above any other plumbing company.</div>
+        <div class="fb-tag"><div class="fb-dot"></div>Recommends on Facebook</div>
+      </div>
+      <div class="review-card">
+        <div class="review-top"><div class="reviewer"><div class="reviewer-avatar" style="background:rgba(30,107,79,0.35);color:var(--gold);">WR</div><div><div class="reviewer-name">Wheat Ron</div><div class="reviewer-date">April 10</div></div></div><div class="review-stars-sm">★★★★★</div></div>
+        <div class="review-text">Brandon came out the next morning after my first conversation with him. Super nice guy, worked fast. Fair in pricing and won't take advantage of people!</div>
+        <div class="fb-tag"><div class="fb-dot"></div>Recommends on Facebook</div>
+      </div>
+      <div class="review-card">
+        <div class="review-top"><div class="reviewer"><div class="reviewer-avatar" style="background:rgba(9,31,24,0.95);color:var(--gold2);">JC</div><div><div class="reviewer-name">Jacey Castillo</div><div class="reviewer-date">March 27</div></div></div><div class="review-stars-sm">★★★★★</div></div>
+        <div class="review-text">Brandon went out of his way to drive all the way to Bangs, TX to give us an estimate. From the start he was very helpful — truly above and beyond for first-time homeowners.</div>
+        <div class="fb-tag"><div class="fb-dot"></div>Recommends on Facebook</div>
+      </div>
+      <div class="review-card">
+        <div class="review-top"><div class="reviewer"><div class="reviewer-avatar" style="background:rgba(21,76,56,0.5);color:var(--gold);">LL</div><div><div class="reviewer-name">Linda Lane</div><div class="reviewer-date">February 7</div></div></div><div class="review-stars-sm">★★★★★</div></div>
+        <div class="review-text">Reasonable prices and very nice people.</div>
+        <div class="fb-tag"><div class="fb-dot"></div>Recommends on Facebook</div>
+      </div>
+      <div class="review-card">
+        <div class="review-top"><div class="reviewer"><div class="reviewer-avatar" style="background:rgba(13,50,38,0.8);color:var(--gold2);">BF</div><div><div class="reviewer-name">Blake Fuller</div><div class="reviewer-date">February 2</div></div></div><div class="review-stars-sm">★★★★★</div></div>
+        <div class="review-text">It was a Sunday and I needed a plumber ASAP! Brandon came out and fixed our issues quick. Very affordable and very professional! Will definitely be using him from now on.</div>
+        <div class="fb-tag"><div class="fb-dot"></div>Recommends on Facebook</div>
+      </div>
+      <div class="review-card">
+        <div class="review-top"><div class="reviewer"><div class="reviewer-avatar" style="background:rgba(30,107,79,0.3);color:var(--gold);">KJ</div><div><div class="reviewer-name">Kevin Lee Jenkins Jr.</div><div class="reviewer-date">January 28</div></div></div><div class="review-stars-sm">★★★★★</div></div>
+        <div class="review-text">Best customer service, by far. Came out in the middle of a winter storm to diagnose my issue. Much appreciated!</div>
+        <div class="fb-tag"><div class="fb-dot"></div>Recommends on Facebook</div>
+      </div>
+      <!-- Duplicate for infinite scroll -->
+      <div class="review-card">
+        <div class="review-top"><div class="reviewer"><div class="reviewer-avatar" style="background:rgba(21,76,56,0.7);color:var(--gold);">CH</div><div><div class="reviewer-name">Candi Hammett</div><div class="reviewer-date">1 day ago</div></div></div><div class="review-stars-sm">★★★★★</div></div>
+        <div class="review-text">Same-day water heater replacement. Quick, professional, friendly, fair pricing. I definitely recommend L&amp;B Plumbing.</div>
+        <div class="fb-tag"><div class="fb-dot"></div>Recommends on Facebook</div>
+      </div>
+      <div class="review-card">
+        <div class="review-top"><div class="reviewer"><div class="reviewer-avatar" style="background:rgba(13,50,38,0.9);color:var(--gold2);">SS</div><div><div class="reviewer-name">Serena Siedl</div><div class="reviewer-date">April 11</div></div></div><div class="review-stars-sm">★★★★★</div></div>
+        <div class="review-text">Within 3 hours fixed for a very reasonable price. Would choose them above any other plumbing company.</div>
+        <div class="fb-tag"><div class="fb-dot"></div>Recommends on Facebook</div>
+      </div>
+      <div class="review-card">
+        <div class="review-top"><div class="reviewer"><div class="reviewer-avatar" style="background:rgba(30,107,79,0.35);color:var(--gold);">WR</div><div><div class="reviewer-name">Wheat Ron</div><div class="reviewer-date">April 10</div></div></div><div class="review-stars-sm">★★★★★</div></div>
+        <div class="review-text">Fair pricing, fast work, super nice. Won't take advantage of people — couldn't recommend more highly.</div>
+        <div class="fb-tag"><div class="fb-dot"></div>Recommends on Facebook</div>
+      </div>
+      <div class="review-card">
+        <div class="review-top"><div class="reviewer"><div class="reviewer-avatar" style="background:rgba(13,50,38,0.8);color:var(--gold2);">BF</div><div><div class="reviewer-name">Blake Fuller</div><div class="reviewer-date">February 2</div></div></div><div class="review-stars-sm">★★★★★</div></div>
+        <div class="review-text">Sunday emergency, fixed quick, affordable and professional. Definitely using him from now on.</div>
+        <div class="fb-tag"><div class="fb-dot"></div>Recommends on Facebook</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="cta-inner">
+    <h2>PLUMBING EMERGENCY?<br/><span style="color:var(--gold)">WE'RE READY NOW.</span></h2>
+    <p>Fast response. No service call fee. Same-day service available across Big Country, Texas.</p>
+    <a class="cta-phone" href="tel:3253702774">(325) 370-2774</a>
+    <div class="cta-actions">
+      <a class="btn-primary" href="#contact">Request Free Estimate</a>
+      <a class="btn-secondary" href="mailto:lbplumbing26@gmail.com" style="border-color:rgba(255,255,255,0.3);color:#fff;">Send an Email</a>
+    </div>
+  </div>
+</div>
+
+<!-- FORM -->
+<section class="form-section" id="contact">
+  <div class="form-wrapper">
+    <div class="form-left">
+      <div class="section-label fade-up">Service Request</div>
+      <h2 class="fade-up d1">GET YOUR <span style="color:var(--gold)">FREE ESTIMATE</span></h2>
+      <p class="section-sub fade-up d2">Fill out the form and Brandon will reach out within the hour. No obligation, no service call fee — just honest help.</p>
+      <div class="fade-up d3">
+        <div class="form-contact-item">
+          <div class="form-contact-icon">📞</div>
+          <div><div class="form-contact-label">Phone</div><div class="form-contact-val">(325) 370-2774</div></div>
+        </div>
+        <div class="form-contact-item">
+          <div class="form-contact-icon">✉️</div>
+          <div><div class="form-contact-label">Email</div><div class="form-contact-val">lbplumbing26@gmail.com</div></div>
+        </div>
+        <div class="form-contact-item">
+          <div class="form-contact-icon">📍</div>
+          <div><div class="form-contact-label">Service Area</div><div class="form-contact-val">Abilene, Clyde, Baird &amp; Big Country, TX</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="form-card fade-up d2">
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="John"/></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone</label><input type="tel" placeholder="(325) 000-0000"/></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="john@email.com"/></div>
+      </div>
+      <div class="form-group">
+        <label>Service Needed</label>
+        <select>
+          <option value="">Select a service...</option>
+          <option>Water Leak Detection &amp; Repair</option>
+          <option>Slab Leak Diagnosis &amp; Repair</option>
+          <option>Water Heater Installation</option>
+          <option>Drain Cleaning &amp; Stoppages</option>
+          <option>Sewer Line Repair</option>
+          <option>Water Filtration Systems</option>
+          <option>Appliance Hookups</option>
+          <option>General Residential Repairs</option>
+          <option>Emergency — Need Help Now</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Describe Your Issue</label>
+        <textarea placeholder="Briefly describe what's happening so we can come prepared..."></textarea>
+      </div>
+      <button class="form-submit" onclick="this.textContent='✓  Request Sent — We\'ll Call You Shortly!'; this.style.background='var(--green-mid)'; this.style.color='#fff'; this.disabled=true;">
+        Send Request — It's 100% Free
+      </button>
+      <p style="text-align:center;color:var(--gray);font-size:12px;margin-top:14px;">
+        Or call: <a href="tel:3253702774" style="color:var(--gold);font-weight:700;text-decoration:none;">(325) 370-2774</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo"><span>L&amp;</span>B PLUMBING</div>
+    <div class="footer-tagline">Serving Abilene, Clyde, Baird &amp; Big Country, TX</div>
+  </div>
+  <div class="footer-links">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+  </div>
+  <div class="footer-right">
+    <div><a href="tel:3253702774">(325) 370-2774</a></div>
+    <div>lbplumbing26@gmail.com</div>
+    <div style="margin-top:4px;font-size:12px;">© 2025 L&amp;B Plumbing. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  if (window.Motion) {
+    const { animate } = window.Motion;
+    animate('#hb',  {opacity:[0,1],y:[16,0]}, {delay:0.25,duration:0.55});
+    animate('#hh',  {opacity:[0,1],y:[50,0]}, {delay:0.45,duration:0.75});
+    animate('#hs',  {opacity:[0,1],y:[30,0]}, {delay:0.70,duration:0.65});
+    animate('#ha',  {opacity:[0,1],y:[20,0]}, {delay:0.90,duration:0.55});
+    animate('#hst', {opacity:[0,1],y:[20,0]}, {delay:1.05,duration:0.55});
+  } else {
+    ['#hb','#hh','#hs','#ha','#hst'].forEach(id=>{
+      const el=document.querySelector(id);
+      if(el){el.style.opacity=1;el.style.transform='none';}
+    });
+  }
+
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
+  },{threshold:0.1});
+  document.querySelectorAll('.fade-up').forEach(el=>io.observe(el));
+
+  window.addEventListener('scroll',()=>{
+    document.getElementById('mainNav').style.background =
+      window.scrollY>50 ? 'rgba(9,31,24,0.97)' : 'rgba(9,31,24,0.88)';
+  });
+</script>
+</body>
+</html>
